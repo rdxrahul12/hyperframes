@@ -704,14 +704,13 @@ export interface ScribeV2TranscriptionRequest {
   num_speakers?: number | null;
 }
 
-export type SpeechEngine = "starfish" | "heygen_voice" | "orca" | "elevenlabs" | "elevenlabs_v3";
+export type SpeechEngine = "starfish" | "heygen_voice" | "orca" | "elevenlabs";
 
 export type SpeechResponseEngine =
   | "starfish"
   | "heygen_voice"
   | "orca"
   | "elevenlabs"
-  | "elevenlabs_v3"
   | "fish"
   | "cartesia"
   | "mockingbird";
@@ -953,6 +952,9 @@ export interface VoiceV3Item {
   type: AudioVoiceType;
   default_engine?: SpeechEngine | null;
   available_engines?: Array<SpeechEngine>;
+  available_engine_settings_engines?: Array<
+    "heygen_voice" | "elevenlabs" | "fish" | "cartesia" | "starfish" | "mockingbird"
+  >;
 }
 
 export interface WatermarkInput {
